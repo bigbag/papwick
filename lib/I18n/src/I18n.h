@@ -141,6 +141,15 @@
   X(PLACE_FLAT, "Put the device on a flat surface") \
   X(CALIBRATE, "calibrate") \
   X(NEW_BEST, "New best!") \
+  X(RING_RUN, "Ring run") \
+  X(RING_JUMP, "Green: jump, hold for higher") \
+  X(RING_TILT, "Tilt: run faster or slower") \
+  X(FMT_RING_DASH, "Tap: dash for %d coins") \
+  X(FMT_BEST, "best %lu") \
+  X(GRAVITY, "Gravity") \
+  X(GRAVITY_TILT, "Turn the device: gravity turns") \
+  X(GREEN_JUMP, "Green: jump") \
+  X(GRAVITY_TAP, "Tap: swap the blocks") \
   /* Pomodoro */ \
   X(POMODORO, "Pomodoro") \
   X(FOCUS, "Focus") \

@@ -69,7 +69,7 @@ Settings has a page for each group. Swipe left or right to change the page. Tap 
 - While the screen is off, the CPU runs at 80 MHz instead of 240 MHz. A lower clock stops the PLL, and then USB, Wi-Fi and I2S stop.
 - The speaker amplifier and the codec DAC are on only during a tone or a voice, and for 3 s after it. With the sound off, tones do not turn them on.
 - With the vibration off, the motor gets no power.
-- The shell puts the IMU into suspend mode at start-up. Only Mini golf uses it. Mini golf turns on only the accelerometer, and only during a game and on its calibration screen.
+- The shell puts the IMU into suspend mode at start-up. Mini golf, Ring run and Gravity use it. They turn on only the accelerometer, and only during a game. Mini golf also turns it on for its calibration screen.
 - The AMOLED uses power only for lit pixels. Use dark backgrounds.
 
 ## Wi-Fi
@@ -145,6 +145,6 @@ The data is in NVS (`Preferences`):
 
 - `sys`: device settings and the app order
 - `wifi`: saved networks
-- `fit`, `g2048`, `pomodoro`, `connect4`, `lights`, `sokoban`: app data, one namespace for each app id
+- `fit`, `g2048`, `pomodoro`, `connect4`, `lights`, `sokoban`, `minigolf`, `ring`, `gravity`: app data, one namespace for each app id
 
 Each saved struct has a version. The firmware ignores a struct of an unknown version and uses the defaults. Reset all clears all namespaces and restarts the device.

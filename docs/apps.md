@@ -142,6 +142,39 @@ Tilt the device to roll the ball into the hole. The app has 27 levels in five th
 
 The levels are in `lib/MiniGolfCore/src/Courses.cpp`. The unit test checks that each level fits the round screen and that a bot finishes each level within par. The bot finds its way with a search on a grid. To see the bot times, run the test with `GOLF_BOT=1`. Par is 1.5 times the bot time plus 1 s, rounded up to 0.5 s. The app paints the picture of a level once, when the level opens. During a level it pushes only small sprites: the ball, the windmill and the time.
 
+## Ring run
+
+The hero runs counterclockwise on the inner edge of the round screen. The run has no end. The track ahead changes during the run.
+
+- Push green to jump. Hold green for a higher jump. A short push gives a low hop. A push just before the landing or just after the edge still jumps.
+- Tilt the device in the run direction to run faster. Tilt it against the run direction to run slower. The tilt at the start of the run and after a pause is the zero, so each hand position works.
+- Tap the screen to dash for 5 coins. A dash ignores gaps for 0.35 s. A dash over a gap continues to the next ground.
+- A gap ends the run. The score is the number of cells that the hero ran. The center of the screen shows the score and the coins. Until the first jump of the run, it also shows the jump hint.
+- The speed and the obstacles increase with the distance. After 1800 cells the speed stays at its maximum.
+- Blue pauses the run. In the pause, green continues and blue ends the run. When the user leaves the app or turns off the screen during a run, the run pauses.
+- The app saves the best score.
+
+The hero is a ball with eyes. The track changes its colors each 150 cells.
+
+The track is in `lib/RingCore`. The unit test has a bot that jumps at the last safe moment. The bot must pass 2500 cells on three tracks. The app keeps the still picture in the screen sprite. During a run it writes only the hero, the changed cells and the score to the display frame buffer. Then it sends the full frame buffer to the panel, in about 12 ms for each frame. On this device, some partial transfers to the panel show black areas. Gravity does the same: `ui::pushFrame()` holds both.
+
+## Gravity
+
+Turn the device to turn the gravity. The hero falls to the low side of the screen. Lead the hero to the exit ring. The app has 24 levels. The levels take their colors from 12 scenes of the Iznanka book, in turn.
+
+- Hold the device upright, and turn it like a steering wheel. A device that lies flat gives low gravity.
+- On the ground, the hero slides along a slope. A small slope does not move the hero.
+- Push green to jump away from the ground. Hold green for a higher jump.
+- Spikes start the level again.
+- In levels with orange and pink blocks, a tap swaps the solid blocks. A tap that closes a block around the hero does not work. Only these levels show the tap line in the menu. Until the first tap, the level shows the tap hint at the bottom.
+- Each level has 3 stars. The menu shows the most stars of each level. Swipe left or right to select a level. A level opens when you finish the level before it.
+- Blue goes back to the menu. After 60 s without input, the app goes back to the menu. A tilt change of the device is input.
+- When the user leaves the app or turns off the screen during a level, the level pauses. In the pause, green continues and blue goes back to the menu.
+
+Both games use pixel art: one art pixel is 2 x 2 screen pixels. `lib/Ui/src/Pixel.h` writes art pixels into sprite buffers. `lib/Ui/src/Hero.cpp` draws the hero. `src/apps/ring/Art.cpp` and `src/apps/gravity/Art.cpp` draw the worlds. They do not use M5 code, so a host program can draw them to an image file.
+
+The levels are in `lib/GravityCore/src/Levels.cpp`. A level is a map of 18 x 18 tiles of 26 px. The unit test solves each level: it tries 8 tilts and the tap, and it moves only between the rest positions of the hero. Each level must have a way to the exit with all stars. To see the number of moves, run the test with `GRAVITY_BOT=1`.
+
 ## Walkie-talkie
 
 Push-to-talk voice between two or more TriviaPODs in the same Wi-Fi network. Each device must have the app open.

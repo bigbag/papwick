@@ -19,6 +19,8 @@ void crate(int x, int y, uint16_t ink, uint16_t bg);
 void flag(int x, int y, uint16_t ink, uint16_t bg);
 void radio(int x, int y, uint16_t ink, uint16_t bg);
 void meter(int x, int y, uint16_t ink, uint16_t bg);
+void ring(int x, int y, uint16_t ink, uint16_t bg);
+void gravity(int x, int y, uint16_t ink, uint16_t bg);
 void gear(int x, int y, uint16_t ink, uint16_t bg);
 
 }  // namespace icon

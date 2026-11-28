@@ -23,7 +23,10 @@ include_directories(
   ${PROJECT_ROOT}/lib/MiniGolfCore/src
   ${PROJECT_ROOT}/lib/NoiseCore/src
   ${PROJECT_ROOT}/lib/StopwatchCore/src
+  ${PROJECT_ROOT}/lib/RingCore/src
+  ${PROJECT_ROOT}/lib/GravityCore/src
   ${PROJECT_ROOT}/lib/I18n/src
+  ${PROJECT_ROOT}/lib/Ui/src
 )
 
 file(GLOB FITNESS_CORE_SRC ${PROJECT_ROOT}/lib/FitnessCore/src/*.cpp)
@@ -38,7 +41,7 @@ target_compile_options(Game2048Test PRIVATE -Wall -Wextra -Werror)
 add_executable(SystemCoreTest unit/SystemCoreTest.cpp ${SYSTEM_CORE_SRC})
 target_compile_options(SystemCoreTest PRIVATE -Wall -Wextra -Werror)
 
-foreach(name LightsOut Sokoban Connect4 Talk MiniGolf Noise Stopwatch)
+foreach(name LightsOut Sokoban Connect4 Talk MiniGolf Noise Stopwatch Ring Gravity)
   file(GLOB ${name}_SRC ${PROJECT_ROOT}/lib/${name}Core/src/*.cpp)
   add_executable(${name}Test unit/${name}Test.cpp ${${name}_SRC})
   target_compile_options(${name}Test PRIVATE -Wall -Wextra -Werror)
@@ -46,6 +49,9 @@ endforeach()
 
 add_executable(I18nTest unit/I18nTest.cpp ${PROJECT_ROOT}/lib/I18n/src/I18n.cpp)
 target_compile_options(I18nTest PRIVATE -Wall -Wextra -Werror)
+
+add_executable(PixelTest unit/PixelTest.cpp ${PROJECT_ROOT}/lib/Ui/src/Hero.cpp)
+target_compile_options(PixelTest PRIVATE -Wall -Wextra -Werror)
 
 add_executable(PomodoroTest unit/PomodoroTest.cpp)
 target_compile_options(PomodoroTest PRIVATE -Wall -Wextra -Werror)

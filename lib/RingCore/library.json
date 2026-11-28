@@ -1,0 +1,11 @@
+{
+  "name": "RingCore",
+  "version": "1.0.0",
+  "description": "Ring run track, hero physics and score without hardware dependencies",
+  "frameworks": ["arduino", "espidf"],
+  "platforms": ["espressif32"],
+  "build": {
+    "srcDir": "src",
+    "includeDir": "src"
+  }
+}

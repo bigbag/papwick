@@ -3,6 +3,11 @@
 #include <Input.h>
 #include <M5Unified.h>
 
+#include "Pixel.h"
+
+#include <algorithm>
+#include <cstring>
+
 namespace ui {
 
 using board::Input;
@@ -52,6 +57,8 @@ void push();
 
 void text(const char* s, int x, int y, const lgfx::IFont* font, uint16_t color = TFT_WHITE,
           textdatum_t datum = middle_center);
+// Draws text in the pixel font, size times larger. A letter is 6 * size px wide.
+void pixelText(const char* s, int x, int y, int size, uint16_t color, textdatum_t datum = middle_center);
 void button(const Rect& r, const char* label, uint16_t bg, uint16_t fg = TFT_WHITE);
 // Draws an arc band near the round edge. Angles in degrees: 0 is 3 o'clock, 270 is 12 o'clock.
 void edgeArc(float from, float to, uint16_t color);
@@ -86,5 +93,39 @@ void banner(const char* s, int y, uint16_t color);
 
 // Draws a question. Green answers yes and blue answers no.
 void confirmDraw(const char* question, const char* yes);
+
+// Pushes the area r of the screen sprite to the display in pieces of the size of patch. The screen sprite holds the
+// still picture. draw(patch, x0, y0) adds the moving parts to each piece. (x0, y0) is the screen point of the piece.
+// The pixel art target of sprite s, which shows the screen area from (x0, y0).
+inline Target target(M5Canvas& s, int x0 = 0, int y0 = 0) {
+  return {static_cast<uint16_t*>(s.getBuffer()), s.width(), s.height(), x0, y0};
+}
+
+template <typename Draw>
+void pushArea(M5Canvas& patch, const Rect& r, Draw draw) {
+  const int w = canvas().width(), h = canvas().height(), pw = patch.width(), ph = patch.height();
+  auto* src = static_cast<const uint16_t*>(canvas().getBuffer());
+  auto* out = static_cast<uint16_t*>(patch.getBuffer());
+  for (int ty = std::max(r.y, 0); ty < std::min(r.y + r.h, h); ty += ph) {
+    for (int tx = std::max(r.x, 0); tx < std::min(r.x + r.w, w); tx += pw) {
+      const int x0 = std::min(tx, w - pw), y0 = std::min(ty, h - ph);
+      for (int j = 0; j < ph; ++j) memcpy(out + j * pw, src + (y0 + j) * w + x0, pw * sizeof(uint16_t));
+      draw(patch, x0, y0);
+      patch.pushSprite(x0, y0);
+    }
+  }
+}
+
+// Calls push, which pushes patches to the display frame buffer only. Then sends the full frame buffer to the panel.
+// shortcut: on this device the panel shows black areas after some partial transfers, although the frame buffer is
+// right. Full transfers always show right and take about 12 ms. Go back to partial transfers when the panel driver bug
+// is found.
+template <typename Push>
+void pushFrame(Push push) {
+  M5.Display.setAutoDisplay(false);
+  push();
+  M5.Display.setAutoDisplay(true);
+  M5.Display.display(0, 0, canvas().width(), canvas().height());
+}
 
 }  // namespace ui

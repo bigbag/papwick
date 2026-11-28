@@ -1,0 +1,11 @@
+{
+  "name": "GravityCore",
+  "version": "1.0.0",
+  "description": "Gravity maze levels, hero physics and progress without hardware dependencies",
+  "frameworks": ["arduino", "espidf"],
+  "platforms": ["espressif32"],
+  "build": {
+    "srcDir": "src",
+    "includeDir": "src"
+  }
+}

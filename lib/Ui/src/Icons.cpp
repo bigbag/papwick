@@ -103,6 +103,22 @@ void meter(int x, int y, uint16_t ink, uint16_t) {
   c.fillCircle(x, y + 14, 7, ink);
 }
 
+void ring(int x, int y, uint16_t ink, uint16_t bg) {
+  auto& c = ui::canvas();
+  c.fillArc(x, y, 30, 38, 0, 360, ink);
+  c.fillArc(x, y, 28, 40, 300, 330, bg);
+  c.fillCircle(x, y + 19, 10, ink);
+  c.fillCircle(x + 4, y + 16, 3, bg);
+}
+
+void gravity(int x, int y, uint16_t ink, uint16_t) {
+  auto& c = ui::canvas();
+  c.fillArc(x, y, 30, 38, 200, 340, ink);
+  line(x, y - 16, x, y + 14, ink);
+  c.fillTriangle(x - 14, y + 10, x + 14, y + 10, x, y + 26, ink);
+  c.fillRect(x - 30, y + 32, 60, 8, ink);
+}
+
 void gear(int x, int y, uint16_t ink, uint16_t bg) {
   constexpr float kPi = 3.14159265f;
   auto& c = ui::canvas();

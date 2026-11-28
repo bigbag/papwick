@@ -54,6 +54,12 @@ void text(const char* s, int x, int y, const lgfx::IFont* font, uint16_t color, 
   sprite.drawString(s, x, y);
 }
 
+void pixelText(const char* s, int x, int y, int size, uint16_t color, textdatum_t datum) {
+  sprite.setTextSize(size);
+  text(s, x, y, &fonts::Font0, color, datum);
+  sprite.setTextSize(1);
+}
+
 void button(const Rect& r, const char* label, uint16_t bg, uint16_t fg) {
   sprite.fillRoundRect(r.x, r.y, r.w, r.h, r.h / 2, bg);
   text(label, r.x + r.w / 2, r.y + r.h / 2, &fonts::DejaVu24, fg);
