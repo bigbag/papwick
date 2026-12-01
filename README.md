@@ -1,6 +1,6 @@
 # Papwick
 
-Papwick is an app platform firmware for the [M5Stack TriviaPOD](https://docs.m5stack.com/en/core/TriviaPOD). It has a home screen, device settings, Wi-Fi time sync and twelve apps: Workout, Pomodoro, Stopwatch, 2048, Four in a Row, Lights Out, Sokoban, Mini golf, Ring run, Gravity, Walkie-talkie and Noise meter.
+Papwick is an app platform firmware for the [M5Stack TriviaPOD](https://docs.m5stack.com/en/core/TriviaPOD). It has a home screen, device settings, Wi-Fi time sync and thirteen apps: Workout, Pomodoro, Stopwatch, 2048, Four in a Row, Lights Out, Sokoban, Mini golf, Ring run, Gravity, Magic Ball, Walkie-talkie and Noise meter.
 
 > **Warning:** Papwick replaces the stock Etermax trivia firmware. The stock firmware has no public download. Make a [backup](docs/flashing.md#back-up-the-stock-firmware) before the first write.
 
@@ -50,6 +50,7 @@ This project is **not affiliated with M5Stack or Etermax**. It is a personal pro
 - **Mini golf:** tilt the device to roll the ball into the hole in 27 levels with hills, sand, water and a windmill
 - **Ring run:** an endless run on the round edge of the screen; jump over gaps, tilt to change the speed
 - **Gravity:** turn the device to turn the gravity and lead the hero to the exit in 24 levels
+- **Magic Ball:** ask a yes or no question, shake the device and read the answer
 - **Walkie-talkie:** push-to-talk voice between TriviaPODs in the same Wi-Fi network
 - **Noise meter:** the sound level in dB(A) with the maximum and the average; the ring color shows how far the level is above the normal level
 

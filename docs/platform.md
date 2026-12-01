@@ -69,7 +69,7 @@ Settings has a page for each group. Swipe left or right to change the page. Tap 
 - While the screen is off, the CPU runs at 80 MHz instead of 240 MHz. A lower clock stops the PLL, and then USB, Wi-Fi and I2S stop.
 - The speaker amplifier and the codec DAC are on only during a tone or a voice, and for 3 s after it. With the sound off, tones do not turn them on.
 - With the vibration off, the motor gets no power.
-- The shell puts the IMU into suspend mode at start-up. Mini golf, Ring run and Gravity use it. They turn on only the accelerometer, and only during a game. Mini golf also turns it on for its calibration screen.
+- The shell puts the IMU into suspend mode at start-up. Mini golf, Ring run, Gravity and Magic Ball use it. They turn on only the accelerometer. The games turn it on only during a game. Mini golf also turns it on for its calibration screen. Magic Ball turns it on while the app is open and the screen is on.
 - The AMOLED uses power only for lit pixels. Use dark backgrounds.
 
 ## Wi-Fi

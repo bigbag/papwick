@@ -175,6 +175,25 @@ Both games use pixel art: one art pixel is 2 x 2 screen pixels. `lib/Ui/src/Pixe
 
 The levels are in `lib/GravityCore/src/Levels.cpp`. A level is a map of 18 x 18 tiles of 26 px. The unit test solves each level: it tries 8 tilts and the tap, and it moves only between the rest positions of the hero. Each level must have a way to the exit with all stars. To see the number of moves, run the test with `GRAVITY_BOT=1`.
 
+## Magic Ball
+
+Ask a yes or no question. Then shake the device, tap the screen or push green. The old answer sinks, and a new answer rises from the dark liquid. The ball fills the screen.
+
+- The ball has 40 answers: 20 say yes, 10 say maybe and 10 say no. Each answer has the same chance. An answer does not come again until 8 other answers came.
+- When you ask again less than 10 s after the answer showed, the ball grumbles one time in three, for example "STOP ASKING". A question during the rise also counts.
+- From 23:00 to 4:59 and from 6:00 to 8:59, one answer in five is about the time, for example "SLEEP ON IT" or "COFFEE FIRST". Without a valid clock, these answers do not come.
+- A grumble or a time answer never follows a grumble or a time answer.
+- During a shake, the ball stays empty. The new answer rises 0.4 s after the last jolt.
+- A tap or green has no effect while an answer sinks or rises.
+- The empty ball shows how to ask and the button hints. After the first answer, the screen shows only the ball.
+- A shake keeps the screen on.
+- Blue goes home.
+- The app does not save data.
+
+The answers use the words of a road trip. The answer is on a triangle, as on the die of a toy fortune ball.
+
+The answers and the shake detection are in `lib/MagicBallCore`. A sample further than 0.7 g from 1 g is a jolt. Two jolts in 0.6 s are a shake. The app reads the size of the acceleration on all three axes, so a turn of the device is not a shake. The first 3 samples after the sensor starts do not count. The accelerometer is on while the app is open and the screen is on.
+
 ## Walkie-talkie
 
 Push-to-talk voice between two or more TriviaPODs in the same Wi-Fi network. Each device must have the app open.

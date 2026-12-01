@@ -60,5 +60,24 @@ int main() {
     ui::hero(small.target(0, 0), x, -x, -1, 0, -1, true, 9);
   }
   runner.expectTrue(small.guardsClear(), "a hero across the edges does not write outside the target");
+  // Each 4 x 4 block of the dither has the exact color on average.
+  for (ui::Rgb c : {ui::Rgb{8, 10, 42}, ui::Rgb{0, 0, 4}, ui::Rgb{3, 61, 247}}) {
+    int r = 0, g = 0, b = 0;
+    for (int y = 0; y < 4; ++y) {
+      for (int x = 0; x < 4; ++x) {
+        const uint16_t raw = ui::dither(c, x + 8, y + 4);
+        const int v = (raw << 8 | raw >> 8) & 0xFFFF;
+        r += (v >> 11) * 8;
+        g += (v >> 5 & 63) * 4;
+        b += (v & 31) * 8;
+      }
+    }
+    runner.expectTrue(r == c.r * 16 && g == c.g * 16 && b == c.b * 16, "the dither average is the color");
+  }
+  bool flat = true;
+  for (int i = 0; i < 16; ++i) flat = flat && ui::dither({16, 8, 40}, i % 4, i / 4) == ui::raw({16, 8, 40});
+  runner.expectTrue(flat, "a color on a 565 step has no dither");
+  runner.expectEq(0xFFFFu, static_cast<unsigned>(ui::dither({255, 255, 255}, 3, 3)), "white does not overflow");
+
   return runner.exitCode();
 }

@@ -4,6 +4,7 @@
 #include <M5Unified.h>
 
 #include <algorithm>
+#include <cmath>
 
 namespace board {
 
@@ -129,6 +130,13 @@ bool tilt(float& x, float& y) {
   // The sensor measures the reaction to gravity. An axis that points to the low side reads negative.
   x = -ay;
   y = -ax;
+  return true;
+}
+
+bool accel(float& g) {
+  float ax, ay, az;
+  if (!M5.Imu.getAccel(&ax, &ay, &az)) return false;
+  g = sqrtf(ax * ax + ay * ay + az * az);
   return true;
 }
 

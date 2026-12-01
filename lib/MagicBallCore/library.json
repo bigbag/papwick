@@ -1,0 +1,11 @@
+{
+  "name": "MagicBallCore",
+  "version": "1.0.0",
+  "description": "Magic ball answers and shake detection without hardware dependencies",
+  "frameworks": ["arduino", "espidf"],
+  "platforms": ["espressif32"],
+  "build": {
+    "srcDir": "src",
+    "includeDir": "src"
+  }
+}

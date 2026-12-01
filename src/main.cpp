@@ -3,6 +3,7 @@
 #include "apps/game2048/Game.h"
 #include "apps/gravity/App.h"
 #include "apps/lightsout/App.h"
+#include "apps/magicball/App.h"
 #include "apps/minigolf/App.h"
 #include "apps/noise/App.h"
 #include "apps/pomodoro/App.h"
@@ -14,8 +15,9 @@
 
 namespace {
 
-App* const kApps[] = {&fitnessApp(), &pomodoroApp(), &stopwatchApp(), &game2048App(), &connect4App(), &lightsOutApp(),
-                      &sokobanApp(), &miniGolfApp(), &ringApp(),      &gravityApp(),  &talkApp(),     &noiseApp()};
+App* const kApps[] = {&fitnessApp(),   &pomodoroApp(), &stopwatchApp(), &game2048App(), &connect4App(),
+                      &lightsOutApp(), &sokobanApp(),  &miniGolfApp(),  &ringApp(),     &gravityApp(),
+                      &magicBallApp(), &talkApp(),     &noiseApp()};
 
 }  // namespace
 

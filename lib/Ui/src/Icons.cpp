@@ -119,6 +119,13 @@ void gravity(int x, int y, uint16_t ink, uint16_t) {
   c.fillRect(x - 30, y + 32, 60, 8, ink);
 }
 
+void ball(int x, int y, uint16_t ink, uint16_t bg) {
+  auto& c = ui::canvas();
+  c.fillCircle(x, y, 38, ink);
+  c.fillCircle(x, y + 2, 21, bg);
+  c.fillTriangle(x, y - 10, x - 12, y + 11, x + 12, y + 11, ink);
+}
+
 void gear(int x, int y, uint16_t ink, uint16_t bg) {
   constexpr float kPi = 3.14159265f;
   auto& c = ui::canvas();

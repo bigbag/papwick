@@ -30,6 +30,19 @@ constexpr Rgb mix(Rgb a, Rgb b, float part) {
           static_cast<uint8_t>(a.b + (b.b - a.b) * part)};
 }
 
+// The raw color of c at screen pixel (x, y) with a 4 x 4 ordered dither. The average of each 4 x 4 block is c, so a
+// slow gradient shows no bands.
+inline uint16_t dither(Rgb c, int x, int y) {
+  static constexpr uint8_t kBayer[16] = {0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5};
+  const int t = kBayer[(y & 3) * 4 + (x & 3)];
+  auto level = [t](int v, int bits) {
+    const int q = (v + t * (256 >> bits) / 16) >> (8 - bits), top = (1 << bits) - 1;
+    return q < top ? q : top;
+  };
+  const int v = level(c.r, 5) << 11 | level(c.g, 6) << 5 | level(c.b, 5);
+  return static_cast<uint16_t>((v << 8 | v >> 8) & 0xFFFF);
+}
+
 // Sets art pixel (ax, ay) to the raw color. The target clips it.
 inline void dot(const Target& t, int ax, int ay, uint16_t color) {
   const int x = ax * kArt - t.x0, y = ay * kArt - t.y0;

@@ -32,5 +32,7 @@ bool imuOn();
 // The tilt in g along the screen axes: x to the right, y down. A ball rolls in this direction.
 // Returns false when the read fails.
 bool tilt(float& x, float& y);
+// The size of the acceleration in g: 1 g at rest, more or less during a shake. Returns false when the read fails.
+bool accel(float& g);
 
 }  // namespace board
