@@ -27,7 +27,7 @@ This project is **not affiliated with M5Stack or Etermax**. It is a personal pro
 - Touch for the content, physical buttons for the flow: blue is back, green is confirm
 - Red button: a click goes home, a double click asks to power off
 - Wheel pickers for numbers, dates and times
-- Settings for brightness, sleep, sound, vibration and units
+- Settings for brightness, sleep, auto power off, sound and vibration
 - App manager with the app settings and Clear data for each app
 - Power saving: the CPU stops between frames, the speaker is on only for tones, and the CPU runs at 80 MHz while the screen is off
 - All user interface texts come from one list, ready for translations

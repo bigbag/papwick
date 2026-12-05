@@ -56,15 +56,16 @@ To change the order of the apps, hold the icon of an app:
 
 Settings has a page for each group. Swipe left or right to change the page. Tap a row to change it.
 
-- Device: brightness, sleep (30 s, 1 min, 2 min, 5 min, never), sound, vibration, units (metric or imperial)
+- Device: brightness, sleep (30 s, 1 min, 2 min, 5 min, never), auto off (never, 15 min, 30 min, 1 h, 2 h), sound, vibration
 - Time: zone, set time, sync now
 - Wi-Fi: add network, and the saved networks. Tap a network to forget it
-- Apps: one row for each app, five apps on each page. The app page shows the app settings, Clear data and the number of saved NVS entries
+- Apps: one row for each app, five apps on each page. The app page shows up to 4 app settings and Clear data. The Clear data row shows the number of saved NVS entries
 - About: device name, firmware version, battery, free RAM, reset all
 
 ## Power
 
 - The screen dims at half the sleep time.
+- Auto off cuts the power when the device gets no input for the set time, also when the sleep is never. USB, a time sync, an app that keeps the screen on, and a running Pomodoro timer or stopwatch block it. After a block, the count starts again, so an unplug does not cut the power at once. The power off stops the RTC time, so the next start syncs the time again.
 - When a frame has no changes, the main loop waits 10 ms. During the wait, the idle task halts the CPU until the next interrupt (WAITI).
 - While the screen is off, the CPU runs at 80 MHz instead of 240 MHz. A lower clock stops the PLL, and then USB, Wi-Fi and I2S stop.
 - The speaker amplifier and the codec DAC are on only during a tone or a voice, and for 3 s after it. With the sound off, tones do not turn them on.
@@ -110,6 +111,7 @@ An app implements `App` in `src/shell/Shell.h`:
 - `frameMs()`: the frame period. The default is 50 ms. Mini golf uses 25 ms while a level or the calibration is on the screen
 - `background()`: runs in each loop for each app, also while the screen is off, for example for the Pomodoro timer
 - `keepAwake()`: true keeps the screen on, for example during a workout
+- `busy()`: true blocks the auto power off, also when the app is not open, for example for a running stopwatch
 - `settings()`, `settingsChanged()`: the setting rows for Settings > Apps
 - `clearData()`: clears the app data
 

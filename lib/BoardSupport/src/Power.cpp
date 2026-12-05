@@ -22,6 +22,8 @@ constexpr uint32_t kI2cHz = 400000;
 Light current = Light::On;
 uint8_t brightness = 160;
 uint32_t lastInputMs = 0;
+// The last input or wake(). Unlike lastInputMs, a kept screen does not change it.
+uint32_t lastUserMs = 0;
 
 void applyBrightness() {
   if (current != Light::Off) {
@@ -53,14 +55,14 @@ void setLight(Light next) {
 Light light() { return current; }
 
 void wake() {
-  lastInputMs = millis();
+  lastInputMs = lastUserMs = millis();
   setLight(Light::On);
 }
 
 bool updateLight(const Input& in, uint32_t offMs) {
   const uint32_t now = millis();
   if (in.any()) {
-    lastInputMs = now;
+    lastInputMs = lastUserMs = now;
     const bool wasOff = current == Light::Off;
     setLight(Light::On);
     return wasOff;
@@ -75,6 +77,8 @@ bool updateLight(const Input& in, uint32_t offMs) {
   }
   return false;
 }
+
+uint32_t idleMs() { return millis() - lastUserMs; }
 
 bool onUsb() { return M5.Power.getVBUSVoltage() > kUsbPresentMv; }
 

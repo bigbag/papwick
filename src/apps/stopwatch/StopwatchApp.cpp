@@ -44,6 +44,8 @@ class StopwatchApp : public App {
 
   bool keepAwake() const override { return watch_.running; }
 
+  bool busy() const override { return watch_.running; }
+
   void background() override {
     const uint32_t now = millis();
     if (!watch_.running || stopwatch::elapsed(watch_, now) < stopwatch::kMaxMs) return;

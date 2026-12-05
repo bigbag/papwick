@@ -1,3 +1,4 @@
+#include <I18n.h>
 #include <Logging.h>
 #include <Preferences.h>
 
@@ -142,7 +143,10 @@ void go(ScreenId id) {
 void saveProfile() { store("profile", profile); }
 void saveProgress() { store("progress", progress); }
 void saveWeights() { store("weights", weights); }
-void saveSettings() { store("settings", settings); }
+void saveSettings() {
+  store("settings", settings);
+  shell::saveDevice();
+}
 
 fit::Units units() { return static_cast<fit::Units>(shell::device().units); }
 
@@ -168,9 +172,12 @@ void formatWeight(char* buf, size_t n, float kg) {
 }
 
 ui::Row* settingsRows(int& count) {
+  // The rows fill at first use, after start-up, so the unit labels take the texts of the current language.
+  static const char* const unitLabels[] = {tr(METRIC), tr(IMPERIAL)};
   static ui::Row rows[] = {{"Exercises", kCount, 4, &settings.exercises},
                            {"Exercise time", kLength, 3, &settings.workTime},
-                           {"Rest time", kLength, 3, &settings.restTime}};
+                           {"Rest time", kLength, 3, &settings.restTime},
+                           {tr(UNITS), unitLabels, 2, &shell::device().units}};
   count = sizeof(rows) / sizeof(*rows);
   return rows;
 }

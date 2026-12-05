@@ -17,6 +17,8 @@ void wake();
 // Any input turns the screen on. Without input, the screen dims after offMs / 2 and goes off after offMs.
 // offMs 0 keeps the screen on. Returns true when the input only woke the screen.
 bool updateLight(const Input& in, uint32_t offMs);
+// The time since the last input or wake(). updateLight() with offMs 0 does not reset it.
+uint32_t idleMs();
 
 bool onUsb();
 int batteryLevel();

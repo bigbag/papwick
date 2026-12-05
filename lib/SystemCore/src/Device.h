@@ -8,6 +8,8 @@ namespace sys {
 constexpr uint8_t kDeviceVersion = 4;
 // Screen-off time in seconds per option. 0 means never.
 constexpr uint16_t kSleepSec[] = {30, 60, 120, 300, 0};
+// Auto power-off time in minutes after the last input, per option. 0 means never.
+constexpr uint8_t kPowerOffMin[] = {0, 15, 30, 60, 120};
 constexpr uint8_t kVolumes[] = {0, 90, 170, 255};
 constexpr uint8_t kBrightness[] = {40, 90, 160, 255};
 
@@ -36,13 +38,21 @@ struct Device {
   uint8_t brightness = 2;
   // An index into kZones.
   uint8_t zone = zoneFor(0);
+  // An index into kPowerOffMin. It takes the padding byte before syncedAt, so the saved settings keep their size and
+  // stay valid. A saved padding byte of 0 gives "never".
+  uint8_t powerOff = 2;
   // Unix time of the last NTP sync. 0 means never.
   uint32_t syncedAt = 0;
   // The name that other devices show. Empty gives "Papwick-XXXX".
   char name[16] = "";
 };
+// NVS holds Device with this size. A different size makes the saved settings invalid.
+static_assert(sizeof(Device) == 28, "device settings size");
 
 bool isValid(const Device& d);
+// Returns true when the auto power off is due: no input and no block for offMs. offMs 0 means never. A block is USB, a
+// busy app or a kept screen. Call it also before offMs, so that blockedAt holds the last block.
+bool autoOffDue(uint32_t now, uint32_t idleMs, bool blocked, uint32_t offMs, uint32_t& blockedAt);
 // True for 0 to 15 printable ASCII characters. The fonts have no other characters. Spaces at the ends are invalid.
 bool isValidName(const char* s);
 // month is 1 to 12.

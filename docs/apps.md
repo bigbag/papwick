@@ -41,6 +41,7 @@ The home screen of the app also opens the weight log (30 entries) and the statis
 - Exercises: "Auto" (by level and week), 10, 15 or 20, without warm-up and stretches. The round repeats as necessary
 - Exercise time: short (-10 s), medium or long (+10 s)
 - Rest time: short (half), medium or long (double)
+- Units: metric or imperial. The device settings hold the value
 
 ### Formulas
 
@@ -78,7 +79,7 @@ A focus timer: 4 focus sessions of 25 minutes, with a 5-minute break after each 
 - Hold the screen to reset the timer. The app asks first.
 - At the end of a period, the device turns the screen on, vibrates and plays a tone.
 - The "Start mode" setting selects "Auto" (the next period starts at once) or "Manual" (green starts the next period).
-- The screen goes off as set in Settings. The timer continues while the app is open. When you leave the app, the timer resets.
+- The screen goes off as set in Settings. The timer continues while the app is open. When you leave the app, the timer resets. A running timer blocks the auto power off.
 
 ## Stopwatch
 
@@ -92,7 +93,7 @@ The app measures time to 1/100 s. Below one hour the time shows as mm:ss.cc. Fro
 - Without laps, the edge ring fills once in each minute. Its color changes in each minute.
 - After a lap, the ring fills in the time of the last lap. The ring is green while the current lap is shorter than the last lap. When the current lap is longer, the ring turns red.
 - At 99:59:59 the time stops. Then green does nothing, and a hold resets the time.
-- While the app is open and the time runs, the screen stays on. The time also runs when you leave the app. A power off clears it.
+- While the app is open and the time runs, the screen stays on. The time also runs when you leave the app. A running stopwatch blocks the auto power off. A power off clears it.
 
 ## Four in a Row
 

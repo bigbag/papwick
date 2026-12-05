@@ -15,6 +15,8 @@ namespace {
 constexpr const char* TAG = "SHELL";
 constexpr uint32_t kIdleMs = 10;
 constexpr int kSyncMinBattery = 20;
+// onUsb() is an I2C read, so the auto power off checks its blocks once per second.
+constexpr uint32_t kAutoOffCheckMs = 1000;
 constexpr int kMaxApps = 16;
 // NVS limits a namespace, and thus an app id, to 15 characters.
 constexpr size_t kOrderSize = kMaxApps * 16;
@@ -31,6 +33,8 @@ App* current = nullptr;
 // The power question has its own redraw flag, so a background app cannot redraw it in each loop.
 bool powerMenu = false, menuDirty = false, menuUsb = false;
 uint32_t lastDrawMs = 0;
+// The last check, and the last time that a block stopped the auto power off.
+uint32_t autoOffCheckMs = 0, blockedAtMs = 0;
 
 const char* resetReason() {
   static const char* const names[] = {
@@ -53,11 +57,23 @@ void powerOff() {
     return;
   }
   current->stop();
-  ui::clear();
-  ui::text(tr(POWER_OFF), ui::cx(), ui::cy(), &fonts::DejaVu24, ui::kGrey);
-  ui::push();
-  delay(500);
+  if (board::light() != board::Light::Off) {
+    ui::clear();
+    ui::text(tr(POWER_OFF), ui::cx(), ui::cy(), &fonts::DejaVu24, ui::kGrey);
+    ui::push();
+    delay(500);
+  }
   board::powerOff();
+}
+
+// On USB a power off cuts only the display, so USB blocks the auto power off.
+bool autoPowerOffDue() {
+  const uint32_t now = millis();
+  if (now - autoOffCheckMs < kAutoOffCheckMs) return false;
+  autoOffCheckMs = now;
+  bool blocked = current->keepAwake() || net::busy() || board::onUsb();
+  for (int i = 0; i < appCount && !blocked; ++i) blocked = appList[i]->busy();
+  return sys::autoOffDue(now, board::idleMs(), blocked, sys::kPowerOffMin[dev.powerOff] * 60000u, blockedAtMs);
 }
 
 // The RTC has no battery, so a power off stops its time. Thus each start syncs the time.
@@ -103,8 +119,8 @@ void begin(App* const* apps, int count) {
   loadAppOrder();
   net::begin();
   for (int i = 0; i < appCount; ++i) appList[i]->boot();
-  LOG_INF(TAG, "Device: sleep %u, units %u, volume %u, vibration %u, brightness %u, zone %d min", dev.sleep, dev.units,
-          dev.volume, dev.vibration, dev.brightness, sys::kZones[dev.zone]);
+  LOG_INF(TAG, "Device: sleep %u, power off %u, units %u, volume %u, vibration %u, brightness %u, zone %d min",
+          dev.sleep, dev.powerOff, dev.units, dev.volume, dev.vibration, dev.brightness, sys::kZones[dev.zone]);
   applyDevice();
   board::syncClock();
   LOG_INF(TAG, "Battery %d%%, USB %d", board::batteryLevel(), board::onUsb());
@@ -117,6 +133,10 @@ void loop() {
   const ui::Input in = board::poll();
   const uint32_t offMs = current->keepAwake() || net::busy() ? 0 : sys::kSleepSec[dev.sleep] * 1000u;
   const bool wakeOnly = board::updateLight(in, offMs);
+  if (autoPowerOffDue()) {
+    LOG_INF(TAG, "Auto power off after %u min", sys::kPowerOffMin[dev.powerOff]);
+    powerOff();
+  }
   if (wakeOnly) current->dirty = menuDirty = true;
   if (!wakeOnly) {
     if (in.redDouble) {

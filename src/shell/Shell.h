@@ -32,6 +32,8 @@ class App {
   // Runs in each loop, also for the open app and when the screen is off.
   virtual void background() {}
   virtual bool keepAwake() const { return false; }
+  // True while a power off stops work of the app, also when the app is not open. It blocks the auto power off.
+  virtual bool busy() const { return false; }
   // The app and Settings > Apps show the same rows. A tap changes the value, then the shell calls settingsChanged().
   virtual ui::Row* settings(int& count) {
     count = 0;

@@ -18,6 +18,23 @@ void testDevice(TestUtils::TestRunner& r) {
   d = Device{};
   memset(&d.vibration, 2, 1);
   r.expectTrue(!isValid(d), "vibration byte other than 0 or 1 is invalid");
+  d = Device{};
+  d.powerOff = sizeof(kPowerOffMin);
+  r.expectTrue(!isValid(d), "power off past the table is invalid");
+  d = Device{};
+  d.powerOff = 0;
+  r.expectTrue(isValid(d) && kPowerOffMin[d.powerOff] == 0, "a zero padding byte of saved settings gives never");
+  r.expectTrue(offsetof(Device, powerOff) == 7 && offsetof(Device, syncedAt) == 8, "saved settings keep the layout");
+
+  constexpr uint32_t kMin = 60000, kOff = 30 * kMin;
+  uint32_t blockedAt = 0;
+  r.expectFalse(autoOffDue(kOff, kOff, false, 0, blockedAt), "auto off never is never due");
+  r.expectTrue(autoOffDue(kOff, kOff, false, kOff, blockedAt), "auto off is due after the time without input");
+  blockedAt = 0;
+  r.expectFalse(autoOffDue(29 * kMin, 29 * kMin, true, kOff, blockedAt), "USB before the time records the block");
+  r.expectFalse(autoOffDue(31 * kMin, 31 * kMin, false, kOff, blockedAt), "an unplug restarts the count");
+  r.expectTrue(autoOffDue(59 * kMin, 59 * kMin, false, kOff, blockedAt), "auto off is due the full time after a block");
+  r.expectFalse(autoOffDue(90 * kMin, kMin, false, kOff, blockedAt), "an input restarts the count");
   r.expectTrue(isValidName("") && isValidName("Kitchen 2") && isValidName("123456789012345"), "valid names");
   r.expectFalse(isValidName("1234567890123456"), "a name of 16 characters is too long");
   r.expectFalse(isValidName(" Kitchen") || isValidName("Kitchen "), "spaces at the ends are invalid");

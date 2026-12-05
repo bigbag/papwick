@@ -42,6 +42,10 @@
   X(SLEEP_2MIN, "2 min") \
   X(SLEEP_5MIN, "5 min") \
   X(NEVER, "Never") \
+  X(OFF_15MIN, "15 min") \
+  X(OFF_30MIN, "30 min") \
+  X(OFF_1H, "1 h") \
+  X(OFF_2H, "2 h") \
   X(METRIC, "Metric") \
   X(IMPERIAL, "Imperial") \
   X(SOFT, "Soft") \
@@ -67,6 +71,7 @@
   X(FMT_APPS_PAGE, "Apps %d/%d") \
   X(BRIGHTNESS, "Brightness") \
   X(SLEEP, "Sleep") \
+  X(AUTO_OFF, "Auto off") \
   X(SOUND, "Sound") \
   X(VIBRATION, "Vibration") \
   X(UNITS, "Units") \
@@ -87,7 +92,6 @@
   X(FREE_RAM, "Free RAM") \
   X(RESET_ALL, "Reset all") \
   X(CLEAR_DATA, "Clear data") \
-  X(STORAGE, "Storage") \
   X(FMT_ENTRIES, "%u entries") \
   X(FORGET_Q, "Forget network?") \
   X(CLEAR_DATA_Q, "Clear app data?") \

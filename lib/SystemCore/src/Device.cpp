@@ -34,7 +34,12 @@ bool isValid(const Device& d) {
   memcpy(&vibration, &d.vibration, 1);
   return d.version == kDeviceVersion && vibration <= 1 && d.sleep < count(kSleepSec) && d.units <= 1 &&
          d.volume < count(kVolumes) && d.brightness < count(kBrightness) && d.zone < kZoneCount &&
-         terminated(d.name, sizeof(d.name)) && isValidName(d.name);
+         d.powerOff < count(kPowerOffMin) && terminated(d.name, sizeof(d.name)) && isValidName(d.name);
+}
+
+bool autoOffDue(uint32_t now, uint32_t idleMs, bool blocked, uint32_t offMs, uint32_t& blockedAt) {
+  if (blocked) blockedAt = now;
+  return offMs != 0 && idleMs >= offMs && now - blockedAt >= offMs;
 }
 
 bool isValidName(const char* s) {

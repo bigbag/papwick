@@ -24,8 +24,9 @@ const char* const* sleepLabels() {
   return l;
 }
 
-const char* const* unitLabels() {
-  static const char* const l[] = {tr(METRIC), tr(IMPERIAL)};
+const char* const* powerOffLabels() {
+  static const char* const l[] = {tr(NEVER), tr(OFF_15MIN), tr(OFF_30MIN), tr(OFF_1H), tr(OFF_2H)};
+  static_assert(sizeof(l) / sizeof(*l) == sizeof(sys::kPowerOffMin), "power off labels");
   return l;
 }
 
@@ -187,9 +188,9 @@ class Settings : public App {
       case DevicePage:
         rows[0] = {tr(BRIGHTNESS), lightLabels(), 4, &d.brightness};
         rows[1] = {tr(SLEEP), sleepLabels(), 5, &d.sleep};
-        rows[2] = {tr(SOUND), volumeLabels(), 4, &d.volume};
-        rows[3] = {tr(VIBRATION), ui::onOffLabels(), 2, reinterpret_cast<uint8_t*>(&d.vibration)};
-        rows[4] = {tr(UNITS), unitLabels(), 2, &d.units};
+        rows[2] = {tr(AUTO_OFF), powerOffLabels(), 5, &d.powerOff};
+        rows[3] = {tr(SOUND), volumeLabels(), 4, &d.volume};
+        rows[4] = {tr(VIBRATION), ui::onOffLabels(), 2, reinterpret_cast<uint8_t*>(&d.vibration)};
         return 5;
       case TimePage: {
         const time_t now = time(nullptr);
@@ -303,11 +304,10 @@ class Settings : public App {
     App& a = appAt(app_);
     int n;
     const ui::Row* own = a.settings(n);
-    n = std::min(n, ui::kMaxRows - 2);
+    n = std::min(n, ui::kMaxRows - 1);
     for (int i = 0; i < n; ++i) rows[i] = own[i];
-    rows[n] = {tr(CLEAR_DATA), nullptr, 0, nullptr, ">"};
-    rows[n + 1] = {tr(STORAGE), nullptr, 0, nullptr, entries_};
-    return n + 2;
+    rows[n] = {tr(CLEAR_DATA), nullptr, 0, nullptr, entries_};
+    return n + 1;
   }
 
   void updateAppPage(const ui::Input& in) {
@@ -319,10 +319,10 @@ class Settings : public App {
     const int n = appRows(rows);
     const int i = ui::rowsUpdate(rows, n, in);
     if (i < 0) return;
-    if (i < n - 2) {
+    if (i < n - 1) {
       appAt(app_).settingsChanged();
       dirty = true;
-    } else if (i == n - 2) {
+    } else {
       confirm(Ask::ClearData);
     }
   }

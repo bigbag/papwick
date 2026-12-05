@@ -35,6 +35,8 @@ class PomodoroApp : public App {
   // The timer also runs while the screen is off. stop() resets it.
   void background() override { tick(millis()); }
 
+  bool busy() const override { return timer_.run == pomodoro::RunState::Running; }
+
   void start() override { askReset_ = false; }
 
   void stop() override { pomodoro::reset(timer_); }

@@ -42,6 +42,7 @@ void go(ScreenId id);
 void saveProfile();
 void saveProgress();
 void saveWeights();
+// Saves the workout settings and the device settings, which hold the units.
 void saveSettings();
 fit::Units units();
 // Makes a weight picker in the units of the settings.
