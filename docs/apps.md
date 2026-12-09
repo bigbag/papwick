@@ -8,6 +8,8 @@ A 28-day home workout plan with no equipment. The calorie values are estimates. 
 
 The onboarding asks for sex, age, height, weight, target weight, push-ups in a row and low impact. A safety screen tells the user to stop at chest pain, dizziness or unusual shortness of breath. The last screen shows the BMI, the resting burn and the weeks to the target weight.
 
+<img src="screens/workout-welcome.png" width="180" alt="Welcome"> <img src="screens/workout-safety.png" width="180" alt="Safety"> <img src="screens/workout-sex.png" width="180" alt="Sex"> <img src="screens/workout-age.png" width="180" alt="Age"> <img src="screens/workout-pushups.png" width="180" alt="Push-ups"> <img src="screens/workout-result.png" width="180" alt="Plan result">
+
 The push-up answer sets the level: 0 to 10 is beginner, 11 to 25 is intermediate, more than 25 is advanced. The app suggests low impact when the BMI is 30 or more.
 
 ### Plan
@@ -29,6 +31,8 @@ More rules:
 
 An animated stick figure shows each exercise. During rest, it shows the next exercise. Tones and vibration mark the start, the halfway point, the 3-2-1 countdown, the rest and the end.
 
+<img src="screens/workout-exercise.png" width="180" alt="Exercise"> <img src="screens/workout-paused.png" width="180" alt="Paused workout"> <img src="screens/workout-feedback.png" width="180" alt="How was it?">
+
 - Green skips a step. Blue pauses the workout.
 - When paused, green resumes, and blue asks to end the workout.
 - A red click pauses the workout and goes home. The workout stays open until the user ends it.
@@ -36,12 +40,16 @@ An animated stick figure shows each exercise. During rest, it shows the next exe
 
 The home screen of the app also opens the weight log (30 entries) and the statistics with a weight graph.
 
+<img src="screens/workout-home.png" width="180" alt="Workout home"> <img src="screens/workout-weight.png" width="180" alt="Weight log"> <img src="screens/workout-stats.png" width="180" alt="Statistics">
+
 ### Settings
 
 - Exercises: "Auto" (by level and week), 10, 15 or 20, without warm-up and stretches. The round repeats as necessary
 - Exercise time: short (-10 s), medium or long (+10 s)
 - Rest time: short (half), medium or long (double)
 - Units: metric or imperial. The device settings hold the value
+
+<img src="screens/workout-settings.png" width="180" alt="Workout settings">
 
 ### Formulas
 
@@ -71,9 +79,13 @@ To tune the figure poses in `src/apps/fitness/Figure.cpp`, run `python3 scripts/
 - The app settings select the theme. "Soft" has soft colors and dark text. "Bright" has strong colors.
 - The app saves the board and the best score when the user leaves the app.
 
+<img src="screens/g2048.png" width="180" alt="2048 game"> <img src="screens/g2048-new.png" width="180" alt="New game question">
+
 ## Pomodoro
 
 A focus timer: 4 focus sessions of 25 minutes, with a 5-minute break after each session and a 15-minute break after the fourth.
+
+<img src="screens/pomodoro.png" width="180" alt="Ready"> <img src="screens/pomodoro-focus.png" width="180" alt="Focus session"> <img src="screens/pomodoro-reset.png" width="180" alt="Reset question">
 
 - Green starts, pauses or resumes a focus session, and skips a break.
 - Hold the screen to reset the timer. The app asks first.
@@ -84,6 +96,8 @@ A focus timer: 4 focus sessions of 25 minutes, with a 5-minute break after each 
 ## Stopwatch
 
 The app measures time to 1/100 s. Below one hour the time shows as mm:ss.cc. From one hour it shows as h:mm:ss.
+
+<img src="screens/stopwatch.png" width="180" alt="Stopped"> <img src="screens/stopwatch-laps.png" width="180" alt="Running, with laps">
 
 - Green starts and stops the time. After a stop, green continues the time.
 - Tap the screen during the time to end a lap. The device vibrates. The app keeps 99 laps. After the 99th lap, a tap does nothing.
@@ -99,6 +113,8 @@ The app measures time to 1/100 s. Below one hour the time shows as mm:ss.cc. Fro
 
 Put four discs in a row before the device does. Tap a column to drop a disc. The row can be horizontal, vertical or diagonal.
 
+<img src="screens/connect4.png" width="180" alt="Four in a Row game"> <img src="screens/connect4-new.png" width="180" alt="New game question">
+
 - The device answers after the move of the player is on the screen.
 - The first move alternates between the player and the device.
 - Green asks to start a new game. After the game ends, green starts a new game at once.
@@ -109,12 +125,16 @@ Put four discs in a row before the device does. Tap a column to drop a disc. The
 
 Turn off all lights on the 5 x 5 grid. A tap changes the light and its four neighbors. Each game is solvable.
 
+<img src="screens/lights.png" width="180" alt="Lights Out game">
+
 - Green asks to start a new game. After a solved game, green starts a new game at once.
 - The app saves the game when the user leaves the app.
 
 ## Sokoban
 
 Push all boxes onto the targets. A cat pushes the boxes. A box moves only when the cat pushes it, and the cat cannot pull a box.
+
+<img src="screens/sokoban-menu.png" width="180" alt="Level menu"> <img src="screens/sokoban.png" width="180" alt="Level">
 
 - The app has 12 levels. They get harder, from 2 boxes to 5 boxes.
 - The app opens the menu. The menu shows the level and page dots at the bottom edge. Swipe left or right to select a level. Green opens it. After a solved level, the menu selects the next level.
@@ -130,6 +150,8 @@ To make new levels, run `python3 scripts/make_sokoban_levels.py 9 9 3`. The argu
 ## Mini golf
 
 Tilt the device to roll the ball into the hole. The app has 27 levels in five themes: meadow, coast, evening, autumn and winter night. The levels have walls, hills, sand and water. Some levels have a bridge or a turning windmill bar.
+
+<img src="screens/minigolf-menu.png" width="180" alt="Level menu"> <img src="screens/minigolf-calibrate.png" width="180" alt="Calibration"> <img src="screens/minigolf-ready.png" width="180" alt="Level before the start"> <img src="screens/minigolf-play.png" width="180" alt="Level during the game">
 
 - The menu shows the level, its par time, the best time and the stars. Swipe left or right to select a level. A level opens when you finish the level before it.
 - Before the first game, the app opens the calibration. Put the device on a flat surface and push green. The app measures the tilt for 1 s and saves it as the level. To calibrate again, hold the menu screen. A dot on the calibration screen rolls to the low side.
@@ -147,6 +169,8 @@ The levels are in `lib/MiniGolfCore/src/Courses.cpp`. The unit test checks that 
 
 The hero runs counterclockwise on the inner edge of the round screen. The run has no end. The track ahead changes during the run.
 
+<img src="screens/ring-menu.png" width="180" alt="Menu"> <img src="screens/ring-play.png" width="180" alt="Run"> <img src="screens/ring-paused.png" width="180" alt="Paused run"> <img src="screens/ring-over.png" width="180" alt="Game over">
+
 - Push green to jump. Hold green for a higher jump. A short push gives a low hop. A push just before the landing or just after the edge still jumps.
 - Tilt the device in the run direction to run faster. Tilt it against the run direction to run slower. The tilt at the start of the run and after a pause is the zero, so each hand position works.
 - Tap the screen to dash for 5 coins. A dash ignores gaps for 0.35 s. A dash over a gap continues to the next ground.
@@ -162,6 +186,8 @@ The track is in `lib/RingCore`. The unit test has a bot that jumps at the last s
 ## Gravity
 
 Turn the device to turn the gravity. The hero falls to the low side of the screen. Lead the hero to the exit ring. The app has 24 levels. The levels take their colors from 12 scenes of the Iznanka book, in turn.
+
+<img src="screens/gravity-menu.png" width="180" alt="Level menu"> <img src="screens/gravity-play.png" width="180" alt="Level">
 
 - Hold the device upright, and turn it like a steering wheel. A device that lies flat gives low gravity.
 - On the ground, the hero slides along a slope. A small slope does not move the hero.
@@ -179,6 +205,8 @@ The levels are in `lib/GravityCore/src/Levels.cpp`. A level is a map of 18 x 18 
 ## Magic Ball
 
 Ask a yes or no question. Then shake the device, tap the screen or push green. The old answer sinks, and a new answer rises from the dark liquid. The ball fills the screen.
+
+<img src="screens/magicball.png" width="180" alt="Empty ball"> <img src="screens/magicball-answer.png" width="180" alt="Answer">
 
 - The ball has 40 answers: 20 say yes, 10 say maybe and 10 say no. Each answer has the same chance. An answer does not come again until 8 other answers came.
 - When you ask again less than 10 s after the answer showed, the ball grumbles one time in three, for example "STOP ASKING". A question during the rise also counts.
@@ -198,6 +226,8 @@ The answers and the shake detection are in `lib/MagicBallCore`. A sample further
 ## Walkie-talkie
 
 Push-to-talk voice between two or more TriviaPODs in the same Wi-Fi network. Each device must have the app open.
+
+<img src="screens/talk.png" width="180" alt="No Wi-Fi network">
 
 - The app connects to the saved networks. Without a saved network, add one in Settings > Wi-Fi. After a failed connection, push green to try again.
 - The screen shows the name of the device, for example `Papwick-1A2B`, and the other devices that have the app open. To change the name, open Settings > About > Name.
@@ -224,6 +254,8 @@ To test with one device, run `python3 scripts/talk_peer.py --echo --save talk.wa
 ## Noise meter
 
 The app shows the sound level in dB(A). The ring around the edge shows the level from 30 dB to 110 dB.
+
+<img src="screens/noise.png" width="180" alt="Sound level"> <img src="screens/noise-calibrate.png" width="180" alt="Calibration">
 
 - The large number is the level with the fast time weighting of 125 ms. Below it are the maximum and the average since the start or the last reset. The average is the equivalent continuous level (Leq).
 - A white segment holds the peak for 1.2 s. Then it falls back to the level.

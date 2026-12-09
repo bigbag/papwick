@@ -2,7 +2,7 @@
 # Wraps PlatformIO commands for convenience
 
 .PHONY: all build upload flash clean size erase monitor log format check compiledb \
-        backup restore release tag changelog gh-release test test-build test-run test-clean help
+        backup restore release tag changelog gh-release screens test test-build test-run test-clean help
 
 # Prefer the project environment when it provides PlatformIO.
 ifneq ($(wildcard $(CURDIR)/.venv/bin/pio),)
@@ -110,6 +110,15 @@ else
 		--title "Papwick v$(VERSION)" \
 		--generate-notes
 endif
+
+## Documentation:
+
+screens: ## Render the UI on the PC into docs/screens (run make build once before)
+	@cmake -S test/screens -B test/build/screens -DVERSION=$(VERSION) >/dev/null
+	@cmake --build test/build/screens --parallel $(shell nproc) >/dev/null
+	@mkdir -p docs/screens && rm -f docs/screens/*.png
+	@test/build/screens/screens docs/screens
+	@echo "$$(ls docs/screens | wc -l) screens in docs/screens"
 
 ## Unit Tests:
 

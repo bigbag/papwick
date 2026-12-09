@@ -6,9 +6,13 @@ Papwick is an app platform firmware for the [M5Stack TriviaPOD](https://docs.m5s
 
 This project is **not affiliated with M5Stack or Etermax**. It is a personal project.
 
+<img src="docs/screens/home.png" width="160" alt="Home screen"> <img src="docs/screens/settings-device.png" width="160" alt="Settings"> <img src="docs/screens/workout-exercise.png" width="160" alt="Workout"> <img src="docs/screens/pomodoro-focus.png" width="160" alt="Pomodoro"> <img src="docs/screens/stopwatch-laps.png" width="160" alt="Stopwatch"> <img src="docs/screens/g2048.png" width="160" alt="2048"> <img src="docs/screens/connect4.png" width="160" alt="Four in a Row"> <img src="docs/screens/lights.png" width="160" alt="Lights Out"> <img src="docs/screens/sokoban.png" width="160" alt="Sokoban"> <img src="docs/screens/minigolf-play.png" width="160" alt="Mini golf"> <img src="docs/screens/ring-play.png" width="160" alt="Ring run"> <img src="docs/screens/gravity-play.png" width="160" alt="Gravity"> <img src="docs/screens/magicball-answer.png" width="160" alt="Magic Ball"> <img src="docs/screens/noise.png" width="160" alt="Noise meter">
+
+See [all screens](docs/screens.md).
+
 ## Documentation
 
-- **Use:** [Platform](docs/platform.md), [Apps](docs/apps.md)
+- **Use:** [Platform](docs/platform.md), [Apps](docs/apps.md), [Screens](docs/screens.md)
 - **Install:** [Flashing](docs/flashing.md), [Troubleshooting](docs/troubleshooting.md)
 - **Hardware:** [Specifications](docs/triviapod-specifications.md)
 

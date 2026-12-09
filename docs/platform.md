@@ -23,6 +23,8 @@ More rules:
 - A hold of the red button has no function. With USB, a long hold starts the download mode.
 - With USB, the M5PM1 cannot cut the power. The question is then "Screen off? (USB)", and yes turns the screen off.
 
+<img src="screens/power-off.png" width="180" alt="The power question">
+
 ## Screen layout
 
 ```
@@ -44,6 +46,8 @@ Near the bottom edge, a touch lands lower than the finger aims. Thus the hit are
 
 The home screen shows one app at a time, with the time, the date, the battery icon and page dots. The battery icon shows the level. A bolt shows USB power. The fill is amber at 20 % or less and red at 10 % or less. Swipe left or right to change the app. Tap the icon or push green to open it. Settings is the last entry.
 
+<img src="screens/home.png" width="180" alt="Home screen"> <img src="screens/home-move.png" width="180" alt="Home screen, move an app">
+
 To change the order of the apps, hold the icon of an app:
 
 - The icon gets smaller. Arrows at its sides show the directions in which the app can move.
@@ -61,6 +65,8 @@ Settings has a page for each group. Swipe left or right to change the page. Tap 
 - Wi-Fi: add network, and the saved networks. Tap a network to forget it
 - Apps: one row for each app, five apps on each page. The app page shows up to 4 app settings and Clear data. The Clear data row shows the number of saved NVS entries
 - About: device name, firmware version, battery, free RAM, reset all
+
+<img src="screens/settings-device.png" width="180" alt="Settings, Device page"> <img src="screens/settings-time.png" width="180" alt="Settings, Time page"> <img src="screens/settings-zone.png" width="180" alt="Time zone picker"> <img src="screens/settings-set-time.png" width="180" alt="Set time picker"> <img src="screens/settings-wifi.png" width="180" alt="Settings, Wi-Fi page"> <img src="screens/settings-apps.png" width="180" alt="Settings, Apps page"> <img src="screens/settings-app.png" width="180" alt="Settings, page of an app"> <img src="screens/settings-about.png" width="180" alt="Settings, About page"> <img src="screens/settings-reset.png" width="180" alt="Reset all question">
 
 ## Power
 
