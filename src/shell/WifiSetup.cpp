@@ -71,8 +71,9 @@ constexpr const char* kStyle =
     "main{max-width:26em;margin:auto}h2{color:#29ff42;font-weight:600;margin:0 0 16px}"
     ".card{background:#212121;border-radius:16px;padding:8px 16px 16px}"
     "label{display:block;color:#848484;font-size:.85em;margin:12px 0 6px}"
-    "select,input{width:100%;padding:12px 16px;border:1px solid #424242;border-radius:24px;background:#000;"
-    "color:#fff;font-size:1em}select:focus,input:focus{outline:none;border-color:#ffa600}"
+    "select,input[name]{width:100%;padding:12px 16px;border:1px solid #424242;border-radius:24px;background:#000;"
+    "color:#fff;font-size:1em}select:focus,input[name]:focus{outline:none;border-color:#ffa600}"
+    "input[type=checkbox]{margin:0 8px 0 0;accent-color:#ffa600}"
     "button{width:100%;margin-top:20px;padding:12px;border:0;border-radius:24px;background:#ffa600;color:#000;"
     "font-size:1em;font-weight:600}p{line-height:1.5;margin:8px 0}.err{color:#ef1c21}a{color:#ffa600}</style>";
 
@@ -96,7 +97,9 @@ void handleForm() {
                     escape(shell::device().name) + "\" placeholder=\"" + escape(board::wifi::deviceName()) +
                     "\"><label>Network</label><select name=s>" + options +
                     "</select><label>Other network name</label><input name=o maxlength=32>"
-                    "<label>Password</label><input name=p type=password maxlength=64><button>Save</button></form>");
+                    "<label for=p>Password</label><input id=p name=p type=password maxlength=64>"
+                    "<label><input type=checkbox onchange=\"this.form.p.type=this.checked?'text':'password'\">"
+                    "Show password</label><button>Save</button></form>");
 }
 
 void handleSave() {
