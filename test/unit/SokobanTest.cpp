@@ -119,6 +119,12 @@ int main() {
   bad.history[0].countedMove = false;
   runner.expectFalse(valid(bad), "false saturation flag rejected");
   bad = game;
+  bad.history[0].countedMove = 2;
+  runner.expectFalse(valid(bad) || undo(bad), "an invalid move flag cannot reduce the move count");
+  bad = game;
+  bad.history[0].countedPush = 2;
+  runner.expectFalse(valid(bad) || undo(bad), "an invalid push flag rejects the saved move");
+  bad = game;
   bad.undoNext = kUndoLimit;
   runner.expectFalse(valid(bad), "ring index out of bounds rejected");
   bad = game;

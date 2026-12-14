@@ -19,12 +19,14 @@ struct Session {
   bool finished = false;
   bool halfwayCued = false;
   int countdown = 3;
+  uint32_t totalMs = 0;
   uint32_t workMs = 0;
   float kcal = 0.0f;
   float weightKg = 0.0f;
 };
 
 // Each function writes the cues it raises to out (at most maxOut) and returns their count.
+// If the cues do not fit, the last slot holds the latest cue.
 int start(Session& s, const Workout* w, float weightKg, Cue* out, int maxOut);
 int update(Session& s, uint32_t dtMs, Cue* out, int maxOut);
 int skip(Session& s, Cue* out, int maxOut);

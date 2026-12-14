@@ -21,8 +21,8 @@ struct Level {
 struct Undo {
   uint8_t player = 0;
   uint8_t box = kNoBox;
-  bool countedMove = false;
-  bool countedPush = false;
+  uint8_t countedMove = 0;
+  uint8_t countedPush = 0;
 };
 struct Game {
   uint8_t version = kVersion;

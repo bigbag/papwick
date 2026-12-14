@@ -54,7 +54,7 @@ class TalkApp : public App {
   void start() override {
     open_ = true;
     udpOn_ = fast_ = false;
-    udpRetryAt_ = 0;
+    udpRetryAt_ = millis();
     out_.id = static_cast<uint32_t>(ESP.getEfuseMac() >> 16);
     snprintf(out_.name, sizeof(out_.name), "%s", shell::deviceName());
     session_.begin(out_.id, paired_, static_cast<uint8_t>(esp_random()));

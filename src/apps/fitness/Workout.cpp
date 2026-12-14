@@ -20,18 +20,13 @@ const char* nameOf(const fit::Step* st) { return st ? fit::exercise(st->exercise
 class WorkoutScreen : public Screen {
  public:
   void enter() override {
-    if (!fig_.getBuffer()) {
-      fig_.setColorDepth(16);
-      if (!fig_.createSprite(figure::kW, figure::kH)) LOG_ERR(TAG, "Figure sprite alloc failed");
-    }
+    allocateFigure();
     askEnd_ = false;
     day_ = fit::currentDay(app::progress);
     workout_ = app::buildWorkout(day_);
-    fit::Cue cues[fit::kMaxCues];
-    const int n = fit::start(session_, &workout_, app::profile.weightKg, cues, fit::kMaxCues);
-    startMs_ = lastMs_ = millis();
-    animMs_ = 0;
-    handle(cues, n);
+    fit::Cue cue;
+    if (fit::start(session_, &workout_, app::profile.weightKg, &cue, 1)) handle(cue);
+    lastMs_ = millis();
     LOG_INF(TAG, "Day %d: %d steps, %lu s planned", day_ + 1, workout_.count,
             static_cast<unsigned long>(fit::totalSeconds(workout_)));
     dirty = true;
@@ -39,11 +34,10 @@ class WorkoutScreen : public Screen {
 
   void update(const ui::Input& in) override {
     const uint32_t now = millis();
-    if (!session_.paused) animMs_ += now - lastMs_;
-    fit::Cue cues[fit::kMaxCues];
-    int n = fit::update(session_, now - lastMs_, cues, fit::kMaxCues);
+    // After a long delay only the last cue still applies.
+    fit::Cue cue;
+    if (fit::update(session_, now - lastMs_, &cue, 1)) handle(cue);
     lastMs_ = now;
-    handle(cues, n);
 
     if (askEnd_) {
       if (in.green) {
@@ -63,15 +57,14 @@ class WorkoutScreen : public Screen {
       dirty = true;
       return;
     }
-    if (in.blue || (in.green && session_.paused)) {
+    if (!session_.finished && (in.blue || (in.green && session_.paused))) {
       togglePause();
       return;
     }
-    if (in.green) {
+    if (in.green && !session_.finished) {
       board::stopAudio();
       LOG_INF(TAG, "Skip step %d", session_.step);
-      n = fit::skip(session_, cues, fit::kMaxCues);
-      handle(cues, n);
+      if (fit::skip(session_, &cue, 1)) handle(cue);
       dirty = true;
     }
     if (session_.finished) {
@@ -103,7 +96,9 @@ class WorkoutScreen : public Screen {
     const char* title = session_.paused ? "PAUSED" : (!st ? "GET READY" : (rest ? "REST" : nameOf(st)));
     ui::text(title, ui::cx(), 100, &fonts::DejaVu24, session_.paused ? ui::kAmber : color);
 
-    if (const fit::Step* shown = shownStep()) figure::draw(ui::canvas(), figX(), kFigY, shown->exercise, animMs_);
+    if (const fit::Step* shown = shownStep()) {
+      figure::draw(ui::canvas(), figX(), kFigY, shown->exercise, session_.totalMs);
+    }
 
     shownSec_ = secondsLeft();
     snprintf(line, sizeof(line), "%lu", static_cast<unsigned long>(shownSec_));
@@ -126,7 +121,7 @@ class WorkoutScreen : public Screen {
     const fit::Step* shown = shownStep();
     if (session_.paused || !shown || !fig_.getBuffer()) return;
     fig_.fillScreen(TFT_BLACK);
-    figure::draw(fig_, 0, 0, shown->exercise, animMs_);
+    figure::draw(fig_, 0, 0, shown->exercise, session_.totalMs);
     fig_.pushSprite(figX(), kFigY);
   }
 
@@ -135,8 +130,18 @@ class WorkoutScreen : public Screen {
 
   static int figX() { return ui::cx() - figure::kW / 2; }
 
+  void allocateFigure() {
+    fig_.setColorDepth(16);
+    if (!fig_.createSprite(figure::kW, figure::kH)) LOG_ERR(TAG, "Figure sprite alloc failed");
+  }
+
   void togglePause() {
     fit::togglePause(session_);
+    if (session_.paused) {
+      fig_.deleteSprite();
+    } else {
+      allocateFigure();
+    }
     board::vibrate(60);
     LOG_INF(TAG, "%s at step %d", session_.paused ? "Paused" : "Resumed", session_.step);
     dirty = true;
@@ -150,17 +155,16 @@ class WorkoutScreen : public Screen {
     return st && !st->rest ? st : fit::nextExercise(session_);
   }
 
-  void handle(const fit::Cue* cues, int n) {
-    for (int i = 0; i < n; ++i) {
-      LOG_INF(TAG, "Cue %s, step %d %s", kCueNames[static_cast<int>(cues[i])], session_.step,
-              nameOf(fit::currentStep(session_)) ?: "-");
-      sound::cue(cues[i]);
-      dirty = true;
-    }
+  void handle(fit::Cue cue) {
+    LOG_INF(TAG, "Cue %s, step %d %s", kCueNames[static_cast<int>(cue)], session_.step,
+            nameOf(fit::currentStep(session_)) ?: "-");
+    sound::cue(cue);
+    dirty = true;
   }
 
   void finish() {
-    app::last = {day_, session_.workMs / 1000, (millis() - startMs_) / 1000, session_.kcal};
+    fig_.deleteSprite();
+    app::last = {day_, session_.workMs / 1000, session_.totalMs / 1000, session_.kcal};
     LOG_INF(TAG, "Done day %d: active %lu s, total %lu s, %.1f kcal", day_ + 1,
             static_cast<unsigned long>(app::last.activeSec), static_cast<unsigned long>(app::last.totalSec),
             app::last.kcal);
@@ -176,7 +180,7 @@ class WorkoutScreen : public Screen {
   int day_ = 0;
   fit::Workout workout_;
   fit::Session session_;
-  uint32_t startMs_ = 0, lastMs_ = 0, animMs_ = 0, shownSec_ = 0;
+  uint32_t lastMs_ = 0, shownSec_ = 0;
   bool askEnd_ = false;
 };
 

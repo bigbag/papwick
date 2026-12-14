@@ -86,6 +86,7 @@ void Session::packet(const Packet& p, uint32_t ip, uint32_t now) {
     if (prompt_ == Prompt::Pair && p.id == promptId_) prompt_ = Prompt::None;
     if (requesting_ && p.id == requestId_) requesting_ = false;
     peers_.remove(p.id);
+    checkListeners(now);
     dirty_ = true;
     return;
   }
@@ -201,12 +202,16 @@ void Session::refuse(uint32_t id, uint32_t now) {
     // The other device removed the pairing.
     push(Do::Save);
     dirty_ = true;
-    uint32_t ip;
-    if (tx_ && targets(&ip, 1) == 0) {
-      endTx(false, false, now);
-      notify(Notice::Nobody, now);
-      tone(Tone::Fail);
-    }
+    checkListeners(now);
+  }
+}
+
+void Session::checkListeners(uint32_t now) {
+  uint32_t ip;
+  if (tx_ && targets(&ip, 1) == 0) {
+    endTx(false, false, now);
+    notify(Notice::Nobody, now);
+    tone(Tone::Fail);
   }
 }
 

@@ -210,13 +210,15 @@ void swapApps(int a, int b) {
   std::swap(appList[a], appList[b]);
 }
 
-void saveAppOrder() {
+bool saveAppOrder() {
   char text[kOrderSize] = "";
   for (int i = 0; i < appCount; ++i) {
     if (i) strlcat(text, ",", sizeof(text));
     strlcat(text, appList[i]->info().id, sizeof(text));
   }
-  if (!prefs.putString("order", text)) LOG_ERR(TAG, "Save app order failed");
+  if (prefs.putString("order", text)) return true;
+  LOG_ERR(TAG, "Save app order failed");
+  return false;
 }
 
 void loadAppOrder() {

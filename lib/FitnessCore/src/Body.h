@@ -19,7 +19,7 @@ struct Profile {
   float weightKg = 85.0f;
   float targetKg = 80.0f;
   Level level = Level::Beginner;
-  bool lowImpact = false;
+  uint8_t lowImpact = 0;
 };
 
 constexpr uint8_t kWeightLogVersion = 1;

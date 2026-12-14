@@ -15,7 +15,11 @@ struct CueOut {
   int max;
   int count = 0;
   void push(Cue c) {
-    if (count < max) out[count++] = c;
+    if (count < max) {
+      out[count++] = c;
+    } else if (max > 0) {
+      out[max - 1] = c;
+    }
   }
 };
 
@@ -56,6 +60,7 @@ int update(Session& s, uint32_t dtMs, Cue* out, int maxOut) {
     const uint32_t dur = stepDurationMs(s);
     const uint32_t take = dtMs < dur - s.elapsedMs ? dtMs : dur - s.elapsedMs;
     s.elapsedMs += take;
+    s.totalMs += take;
     dtMs -= take;
 
     const Step* st = currentStep(s);

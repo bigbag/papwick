@@ -391,11 +391,12 @@ class Settings : public App {
 
   void answer() {
     switch (ask_) {
-      case Ask::Forget:
-        sys::removeNetwork(net::networks(), network_);
-        net::saveNetworks();
-        show(Mode::Pages);
+      case Ask::Forget: {
+        sys::NetworkList next = net::networks();
+        sys::removeNetwork(next, network_);
+        if (net::saveNetworks(next)) show(Mode::Pages);
         break;
+      }
       case Ask::ClearData:
         appAt(app_).clearData();
         LOG_INF(TAG, "Cleared %s", appAt(app_).info().id);

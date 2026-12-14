@@ -60,7 +60,7 @@ void openAppPage(App& app);
 App* const* apps(int& count);
 // Changes the order only in RAM. saveAppOrder() keeps it.
 void swapApps(int a, int b);
-void saveAppOrder();
+bool saveAppOrder();
 // Restores the saved order. Without a saved order, the apps have the order of src/main.cpp.
 void loadAppOrder();
 sys::Device& device();

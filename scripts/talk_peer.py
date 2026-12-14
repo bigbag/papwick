@@ -27,6 +27,8 @@ PORT = 47800
 VERSION = 1
 RATE = 16000
 FRAME = 320
+MAX_FRAMES = 60 * RATE // FRAME
+MAX_DEVICES = 16
 HELLO, REPLY, BYE, AUDIO, END, REQUEST, ACCEPT, REFUSE = range(1, 9)
 HEADER = struct.Struct("<2sBBIB")
 NAME_LEN = 16
@@ -81,6 +83,8 @@ class Peer:
         if kind in (HELLO, REPLY, REQUEST, ACCEPT, REFUSE) and len(payload) == NAME_LEN:
             name = payload.split(b"\0")[0].decode(errors="replace")
             if sender not in self.devices:
+                if len(self.devices) == MAX_DEVICES:
+                    del self.devices[next(iter(self.devices))]
                 self.send(REQUEST, ip, self.name)
             if self.devices.get(sender) != (ip, name):
                 print(f"Device {name} at {ip}")
@@ -97,16 +101,17 @@ class Peer:
             if self.devices.pop(sender, None):
                 print(f"Device at {ip} left")
         elif kind == AUDIO and len(payload) == 2 * FRAME:
-            if sender not in self.devices:
-                self.send(HELLO, ip, self.name)
             # A new talk id from the same sender starts a new talk, also when its END was lost.
             if self.talk and self.talk["id"] == sender and self.talk["talk"] != talk:
                 self.finish()
             if self.talk is None:
+                if sender not in self.devices:
+                    self.send(HELLO, ip, self.name)
                 self.talk = {"id": sender, "talk": talk, "ip": ip, "frames": []}
                 print(f"Talk from {ip}")
             if self.talk["id"] == sender:
-                self.talk["frames"].append(payload)
+                if len(self.talk["frames"]) < MAX_FRAMES:
+                    self.talk["frames"].append(payload)
                 self.talk["last"] = time.monotonic()
         elif kind == END and self.talk and self.talk["id"] == sender and self.talk["talk"] == talk:
             return True
@@ -129,6 +134,9 @@ class Peer:
             self.echo(talk)
 
     def echo(self, talk):
+        if len(self.outbox) + len(talk["frames"]) + 3 > 2 * (MAX_FRAMES + 3):
+            print("Echo queue full. Skipping this talk.")
+            return
         # The device needs time to stop its microphone and start its speaker. The receive loop sends the frames.
         self.talk_id = (self.talk_id + 1) % 256
         step = FRAME / RATE

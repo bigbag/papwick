@@ -30,6 +30,7 @@ bool basic(const Game& game) {
 }
 
 bool reverse(Game& game, const Undo& entry) {
+  if (entry.countedMove > 1 || entry.countedPush > 1) return false;
   const Level& map = *level(game.level);
   if (terrain(game, entry.player) == '#' || hasBox(game, entry.player) || !adjacent(map, entry.player, game.player) ||
       (entry.countedPush && entry.box == kNoBox))
@@ -45,8 +46,8 @@ bool reverse(Game& game, const Undo& entry) {
         !adjacent(map, game.player, static_cast<uint8_t>(destination)) || game.boxes[entry.box] != destination)
       return false;
   }
-  const uint32_t moves = game.moves - unsigned(entry.countedMove);
-  const uint32_t pushes = game.pushes - unsigned(entry.countedPush);
+  const uint32_t moves = game.moves - entry.countedMove;
+  const uint32_t pushes = game.pushes - entry.countedPush;
   if (pushes > moves) return false;
   bool solved = true;
   for (uint8_t i = 0; i < game.boxCount; ++i)

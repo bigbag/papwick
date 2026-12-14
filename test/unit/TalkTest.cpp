@@ -379,6 +379,7 @@ static void testSession(TestUtils::TestRunner& runner) {
   s.tick(13000, true);
   runner.expectTrue(statusOf(s, kLow) == Status::Paired, "a scan does not remove listeners during a talk");
   s.begin(kSelf, Paired{}, 0);
+  runner.expectFalse(s.fast(0x80000010u), "an offline device does not request a fast radio after 25 days");
   s.link(true, 0x80000010u);
   runner.expectFalse(s.fast(0x80000010u), "the radio is not fast after the millis() sign change");
   start(s);
@@ -537,6 +538,16 @@ static void testSession(TestUtils::TestRunner& runner) {
   s.green(true, true, 1000);
   recv(s, Type::Refuse, kLow, 1100);
   runner.expectTrue(s.talking(), "the talk continues while a listener is left");
+  start(s);
+  s.green(true, true, 1000);
+  take(s);
+  recv(s, Type::Bye, kLow, 1100);
+  runner.expectTrue(s.talking(), "one listener remains after BYE");
+  recv(s, Type::Bye, kHigh, 1200);
+  acts = take(s);
+  runner.expectTrue(!s.talking() && count(acts, Do::MicOff) == 1 && s.notice() == Notice::Nobody &&
+                        s.paired().has(kHigh),
+                    "the last BYE stops the microphone but keeps the pairing");
 
   // Link and list limits.
   start(s);

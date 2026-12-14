@@ -26,6 +26,9 @@ void testBody(TestUtils::TestRunner& r) {
   r.expectTrue(suggestLowImpact(p), "BMI 31 suggests low impact");
   p.age = 15;
   r.expectTrue(!isValid(p), "age below 16 is invalid");
+  p = Profile{};
+  p.lowImpact = 2;
+  r.expectFalse(isValid(p), "an invalid low impact flag rejects the saved profile");
 
   WeightLog log;
   for (int i = 0; i < kMaxWeights + 2; ++i) addWeight(log, i, 80.0f + i);
@@ -161,6 +164,7 @@ void testSession(TestUtils::TestRunner& r) {
   r.expectTrue(skip(s, c, kMaxCues) == 1 && c[0] == Cue::Go && s.step == 2, "skip leaves rest");
   r.expectTrue(update(s, 4000, c, kMaxCues) == 1 && c[0] == Cue::Done && s.finished, "short step has no countdown");
   r.expectTrue(s.workMs == 34000, "work time sums exercise steps");
+  r.expectTrue(s.totalMs == 44000, "total time includes get ready but excludes pauses and skipped rest");
   r.expectTrue(update(s, 1000, c, kMaxCues) == 0, "finished session does nothing");
 
   Workout empty;
@@ -175,6 +179,9 @@ void testSession(TestUtils::TestRunner& r) {
   r.expectTrue(all == 5 && c[0] == Cue::Go && c[1] == Cue::Halfway && c[2] == Cue::Rest && c[3] == Cue::Go &&
                    c[4] == Cue::Done && s.finished && s.workMs == 34000,
                "one long update runs all steps in order");
+  start(s, &w, 80, c, kMaxCues);
+  r.expectTrue(update(s, 60000, c, 1) == 1 && c[0] == Cue::Done && s.totalMs == 54000,
+               "a late update keeps the final cue and stops the clock at the last step");
 }
 
 void testCatalog(TestUtils::TestRunner& r) {

@@ -130,7 +130,7 @@ bool canMove(const Board& b) {
 }
 
 bool isValid(const Board& b) {
-  if (b.version != kVersion || b.seed == 0) return false;
+  if (b.version != kVersion || b.seed == 0 || b.won > 1) return false;
   for (int r = 0; r < kSize; ++r) {
     for (int c = 0; c < kSize; ++c) {
       if (b.cells[r][c] > kMaxExponent) return false;

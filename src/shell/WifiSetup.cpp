@@ -136,8 +136,10 @@ void handleSave() {
     step = Step::Named;
     return;
   }
-  net::networks() = list;
-  net::saveNetworks();
+  if (!net::saveNetworks(list)) {
+    sendPage(500, "<p class=err>The device cannot save the network. Try again.</p><p><a href=/>Back</a></p>");
+    return;
+  }
   LOG_INF(TAG, "Saved network %s", ssid.c_str());
   sendPage(200, "<p>Saved. The device connects to the network now.</p>");
   step = Step::Saved;
@@ -217,21 +219,21 @@ bool update(const ui::Input& in, bool& dirty) {
       break;
     case Step::Lan:
       server.handleClient();
-      if (in.green) {
+      if (step == Step::Lan && in.green) {
         end();
         step = startAp();
       }
       break;
     case Step::Join:
       server.handleClient();
-      if (WiFi.softAPgetStationNum() > 0) step = Step::Open;
+      if (step == Step::Join && WiFi.softAPgetStationNum() > 0) step = Step::Open;
       break;
     case Step::Open:
       server.handleClient();
       break;
     case Step::Saved:
       server.handleClient();
-      if (millis() - savedAt >= kReplyMs) {
+      if (step == Step::Saved && millis() - savedAt >= kReplyMs) {
         end();
         net::startSync();
         step = Step::Sync;

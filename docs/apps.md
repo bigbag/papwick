@@ -36,7 +36,7 @@ An animated stick figure shows each exercise. During rest, it shows the next exe
 - Green skips a step. Blue pauses the workout.
 - When paused, green resumes, and blue asks to end the workout.
 - A red click pauses the workout and goes home. The workout stays open until the user ends it.
-- At the end, the app saves the result. Then it asks "How was it?".
+- At the end, the app saves the result. The total time includes the countdown and rests but not pauses. Then the app asks "How was it?".
 
 The home screen of the app also opens the weight log (30 entries) and the statistics with a weight graph.
 
@@ -241,6 +241,7 @@ Push-to-talk voice between two or more TriviaPODs in the same Wi-Fi network. Eac
 - The other devices show the name of the talker and play the voice. A short tone tells the end of the talk.
 - One device talks at a time. While a device talks, green on the other devices shows "Busy". When two devices start at the same time, the device with the lower id continues. The other device stops and shows "Busy".
 - An incoming talk or a pairing question turns the screen on.
+- If the last listener leaves, the microphone stops. The devices stay paired.
 - The Sound setting does not change the voice and the tones of this app. The Vibration setting applies. When you leave the app, it turns the microphone off and stops its sound. Then all sound follows the Sound setting again.
 - The app does not save the talks.
 - The radio stays on while the app is open. Between the talks the Wi-Fi power save is on. Then a talk starts with a delay of up to about 0.3 s. During a talk and for 3 s after it, the power save is off. Go home to turn the radio off.
@@ -250,6 +251,8 @@ The devices use UDP port 47800. HELLO goes to the broadcast address. Each device
 Security: the app has no encryption. The pairing is a consent step, not a protection: a host in the network can copy the id of a paired device. Each host in the network can receive the sound. Some routers isolate the clients, for example in a guest network. Then the devices cannot find each other.
 
 To test with one device, run `python3 scripts/talk_peer.py --echo --save talk.wav` on a PC in the same network. The PC shows on the device as "Test PC". The PC asks to pair, so push green on the device. The PC sends each talk back and writes it to `talk.wav`. The PC firewall must let UDP port 47800 in.
+
+The PC keeps up to 60 s of each talk. If the echo queue is full, it skips the next echo and prints a warning.
 
 ## Noise meter
 

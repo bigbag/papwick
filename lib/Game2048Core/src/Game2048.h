@@ -17,7 +17,7 @@ struct Board {
   uint32_t score = 0;
   uint32_t best = 0;
   uint32_t seed = 1;  // xorshift32 state; the caller seeds it, the tests fix it
-  bool won = false;   // true after the first 2048 tile; play continues
+  uint8_t won = 0;    // 1 after the first 2048 tile; play continues
 };
 
 struct MoveResult {
@@ -39,7 +39,7 @@ MoveResult move(Board& b, Dir dir);
 // True when an empty cell exists or two equal neighbours exist.
 bool canMove(const Board& b);
 
-// True when version == kVersion, each cell <= 17 and seed != 0. Use it to check a board loaded from flash.
+// Checks the version, cell exponents, seed and win flag of a board from flash.
 bool isValid(const Board& b);
 
 }  // namespace g2048

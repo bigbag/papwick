@@ -111,7 +111,7 @@ class Launcher : public App {
       shell::swapApps(selected_, selected_ + dir);
       selected_ += dir;
     } else if (in.green) {
-      shell::saveAppOrder();
+      if (!shell::saveAppOrder()) return;
       moving_ = false;
     } else if (in.blue) {
       const App& app = entry(selected_);
@@ -119,8 +119,7 @@ class Launcher : public App {
       while (&entry(selected_) != &app) selected_ = (selected_ + 1) % entryCount();
       moving_ = false;
     } else if (in.tap && onIcon(in)) {
-      shell::saveAppOrder();
-      shell::openAppPage(entry(selected_));
+      if (shell::saveAppOrder()) shell::openAppPage(entry(selected_));
       return;
     } else {
       return;

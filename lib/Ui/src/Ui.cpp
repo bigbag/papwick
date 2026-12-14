@@ -17,6 +17,25 @@ namespace ui {
 namespace {
 
 constexpr const char* TAG = "UI";
+
+// M5GFX 0.3.0 scans until a bit changes, even past the last pixel of the last glyph.
+struct DejaVuFont : lgfx::GFXfont {
+  explicit DejaVuFont(const lgfx::GFXfont& font) : GFXfont(font) {}
+
+  size_t drawChar(lgfx::LGFXBase* gfx, int32_t x, int32_t y, uint16_t c, const lgfx::TextStyle* style,
+                  lgfx::FontMetrics* metrics, int32_t& filled) const override {
+    if (c != last) return GFXfont::drawChar(gfx, x, y, c, style, metrics, filled);
+
+    auto g = glyph[last - first];
+    uint8_t bits[(45 * 13 + 7) / 8 + 1];  // The tilde in DejaVu72 is 45 x 13.
+    const size_t n = (g.width * g.height + 7) / 8;
+    if (n >= sizeof(bits)) return g.xAdvance;
+    memcpy(bits, bitmap + g.bitmapOffset, n);
+    bits[n] = 0x55;
+    g.bitmapOffset = 0;
+    return GFXfont(bits, &g, c, c, yAdvance).drawChar(gfx, x, y, c, style, metrics, filled);
+  }
+};
 constexpr int kRowTop = 118, kRowPitch = 52;
 
 M5Canvas sprite(&M5.Display);
@@ -51,6 +70,11 @@ void text(const char* s, int x, int y, const lgfx::IFont* font, uint16_t color, 
   sprite.setFont(font);
   sprite.setTextColor(color);
   sprite.setTextDatum(datum);
+  if (font->getType() == lgfx::IFont::ft_gfx && font != &OpenSans16 && strchr(s, '~')) {
+    const DejaVuFont safe(*static_cast<const lgfx::GFXfont*>(font));
+    sprite.drawString(s, x, y, &safe);
+    return;
+  }
   sprite.drawString(s, x, y);
 }
 

@@ -54,6 +54,7 @@ To change the order of the apps, hold the icon of an app:
 - Swipe left or right, or tap an arrow, to move the app one place. The page dots show the new place.
 - Green keeps the new order. Blue restores the old order.
 - Tap the icon to keep the order and open the app page in Settings.
+- If the device cannot save the order, it stays in move mode. Try again or push blue to cancel.
 - Settings stays the last entry. Settings > Apps shows the apps in the same order.
 
 ## Settings

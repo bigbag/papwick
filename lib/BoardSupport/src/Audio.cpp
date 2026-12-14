@@ -178,12 +178,12 @@ void micEnd() {
 }
 
 bool voiceCaptureBegin(uint8_t gain) {
-  if (!voiceQueue) voiceQueue = xQueueCreate(kVoiceQueue, sizeof(captureBuf[0]));
+  if (voiceQueue) return true;
+  voiceQueue = xQueueCreate(kVoiceQueue, sizeof(captureBuf[0]));
   if (!voiceQueue) {
     LOG_ERR(TAG, "Voice queue failed");
     return false;
   }
-  xQueueReset(voiceQueue);
   voiceDrops = 0;
   // The gain and the callback must be set before the first record().
   auto cfg = M5.Mic.config();
@@ -219,7 +219,10 @@ void voiceCaptureEnd() {
     M5.Mic.config(cfg);
     micGain = 0;
   }
-  if (voiceQueue) xQueueReset(voiceQueue);
+  if (voiceQueue) {
+    vQueueDelete(voiceQueue);
+    voiceQueue = nullptr;
+  }
   if (drops > 0) LOG_WRN(TAG, "Voice: %u frames dropped", static_cast<unsigned>(drops));
   voiceDrops = 0;
 }

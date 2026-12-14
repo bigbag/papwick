@@ -8,7 +8,7 @@ bool isValid(const Profile& p) {
   return p.version == kProfileVersion && p.age >= 16 && p.age <= 90 && p.heightCm >= 140 && p.heightCm <= 210 &&
          p.weightKg >= 40.0f && p.weightKg <= 200.0f && p.targetKg >= 40.0f && p.targetKg <= 200.0f &&
          static_cast<uint8_t>(p.level) <= static_cast<uint8_t>(Level::Advanced) &&
-         static_cast<uint8_t>(p.sex) <= static_cast<uint8_t>(Sex::Female);
+         static_cast<uint8_t>(p.sex) <= static_cast<uint8_t>(Sex::Female) && p.lowImpact <= 1;
 }
 
 bool isValid(const WeightLog& log) {

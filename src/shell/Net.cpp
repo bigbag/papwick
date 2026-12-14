@@ -48,10 +48,15 @@ void begin() {
   LOG_INF(TAG, "%u saved networks", list.count);
 }
 
-sys::NetworkList& networks() { return list; }
+const sys::NetworkList& networks() { return list; }
 
-void saveNetworks() {
-  if (prefs.putBytes("list", &list, sizeof(list)) != sizeof(list)) LOG_ERR(TAG, "Save networks failed");
+bool saveNetworks(const sys::NetworkList& next) {
+  if (prefs.putBytes("list", &next, sizeof(next)) != sizeof(next)) {
+    LOG_ERR(TAG, "Save networks failed");
+    return false;
+  }
+  list = next;
+  return true;
 }
 
 void clear() {
@@ -74,8 +79,9 @@ void updateSync() {
     if (board::wifi::connected()) {
       LOG_INF(TAG, "Connected to %s", list.items[index].ssid);
       if (index > 0) {
-        sys::promoteNetwork(list, index);
-        saveNetworks();
+        sys::NetworkList next = list;
+        sys::promoteNetwork(next, index);
+        saveNetworks(next);
       }
       board::startNtp();
       state = Sync::Ntp;

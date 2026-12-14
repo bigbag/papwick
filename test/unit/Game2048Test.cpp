@@ -133,6 +133,9 @@ void testValid(TestUtils::TestRunner& r) {
   b = Board{};
   b.seed = 0;
   r.expectTrue(!isValid(b), "a zero seed is invalid");
+  b = Board{};
+  b.won = 2;
+  r.expectFalse(isValid(b), "an invalid win flag rejects the saved board");
 }
 
 }  // namespace

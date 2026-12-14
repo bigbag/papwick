@@ -83,7 +83,7 @@ class Session {
   const char* promptName() const { return promptName_; }
   Notice notice() const { return notice_; }
   // True while a talk runs and shortly after it. The app then turns the Wi-Fi power save off.
-  bool fast(uint32_t now) const { return tx_ || rx_ || !due(fastUntil_, now); }
+  bool fast(uint32_t now) const { return online_ && (tx_ || rx_ || !due(fastUntil_, now)); }
   uint8_t talkId() const { return talkId_; }
   const Paired& paired() const { return paired_; }
   // The devices for the screen: the devices online first, then the paired devices offline.
@@ -103,6 +103,7 @@ class Session {
   bool pair(uint32_t id, const char* name, uint32_t now);
   void request(const Packet& p, uint32_t ip, uint32_t now);
   void refuse(uint32_t id, uint32_t now);
+  void checkListeners(uint32_t now);
   void addPeer(uint32_t id, uint32_t ip, const char* name, uint32_t now);
   void audio(const Packet& p, uint32_t now);
   void endTx(bool sendEnd, bool endTone, uint32_t now);
